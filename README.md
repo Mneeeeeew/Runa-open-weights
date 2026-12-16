@@ -1,223 +1,75 @@
 # Runa Open Weights
 
-## Runa-201M v2 · Ukrainian Instruct
+**English** · [Українська](README.uk.md) · [Releases](https://github.com/Mneeeeeew/Runa-open-weights/releases) · [Apache 2.0](LICENSE)
 
-[English guide and benchmarks](models/Runa-201M-v2/README.md) · [Український посібник і результати тестів](models/Runa-201M-v2/README.uk.md) · [FP16 SafeTensors](https://github.com/Mneeeeeew/Runa-open-weights/releases/download/v2.0.0/runa-201m-v2-fp16.safetensors)
+Runa is a family of small language models for local experiments with PyTorch. Choose **Runa-201M v2** to follow instructions in Ukrainian. Choose **Runa-46M** or **Runa-116M** to continue English text or study how model size affects prediction.
 
-201,360,384 parameters · 2,048 tokens · Ukrainian instruction tuning. Use the dedicated v2 script and tokenizer linked above. The remaining instructions cover the original English base models.
+## Models and downloads
 
-## English base models · v1.0.0
+| Model | Language and task | Parameters | Context (tokens) | Download |
+|---|---|---:|---:|---|
+| [**Runa-201M v2**](models/Runa-201M-v2/README.md) | Ukrainian instructions | 201 360 384 | 2 048 | [FP16 SafeTensors](https://github.com/Mneeeeeew/Runa-open-weights/releases/download/v2.0.0/runa-201m-v2-fp16.safetensors) |
+| [Runa-116M](models/Runa-116M/README.md) | English completion | 116 040 960 | 512 | [FP32 SafeTensors](https://github.com/Mneeeeeew/Runa-open-weights/releases/download/v1.0.0/runa-116m-f32.safetensors) |
+| [Runa-46M](models/Runa-46M/README.md) | English completion | 46 423 552 | 512 | [FP32 SafeTensors](https://github.com/Mneeeeeew/Runa-open-weights/releases/download/v1.0.0/runa-46m-f32.safetensors) |
 
-Runa v1 is a small family of English causal language models released for research, education, and local experimentation. This repository contains inference code, model configuration, tokenizer files, and links to the published SafeTensors weights for two model sizes:
+Each model directory includes its configuration and tokenizer. Weights are hosted on GitHub Releases. The English models share a tokenizer. Runa-201M v2 uses its own vocabulary and chat format.
 
-| Model | Parameters | Training tokens | Context | WikiText-2 loss | WikiText-2 perplexity |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Runa-46M | 46,423,552 | 400,015,360 | 512 | 4.2849 | 72.5949 |
-| Runa-116M | 116,040,960 | 1,998,848,000 | 512 | 3.4474 | 31.4190 |
+## Run locally
 
-Runa v1 models are **base language models**, not instruction-tuned assistants. They predict continuations of text and do not use chat roles, system prompts, or a chat template.
-
-## Release contents
-
-The GitHub repository contains only the files required for inference and documentation. Training datasets, optimizer state, scheduler state, gradient-scaler state, random-number-generator state, and training scripts are not part of the open-weights release.
-
-Download the desired weight file from the repository's **Releases** page:
-
-| Model | Download | Precision |
-| --- | --- | --- |
-| Runa-46M | [Download weights](https://github.com/Mneeeeeew/Runa-open-weights/releases/download/v1.0.0/runa-46m-f32.safetensors) | FP32 |
-| Runa-116M | [Download weights](https://github.com/Mneeeeeew/Runa-open-weights/releases/download/v1.0.0/runa-116m-f32.safetensors) | FP32 |
-
-The weights are stored in SafeTensors format. The tied `lm_head.weight` tensor is represented by `embedding.weight` and is recreated by the loader, avoiding a redundant copy in each file.
-
-## Quick start
-
-Requirements:
-
-- Python 3.10 or newer
-- PyTorch 2.1 or newer
-- `safetensors`
-- `tokenizers`
-
-Clone and install the inference package:
+Start in a fresh Python 3.11–3.13 environment. Run the commands from the repository root after cloning.
 
 ```bash
 git clone https://github.com/Mneeeeeew/Runa-open-weights.git
 cd Runa-open-weights
-python -m pip install .
 ```
 
-Download one Release asset and place it in the corresponding model directory:
-
-```text
-models/Runa-46M/runa-46m-f32.safetensors
-```
-
-or:
-
-```text
-models/Runa-116M/runa-116m-f32.safetensors
-```
-
-Generate a continuation:
+### Runa-201M v2 · Ukrainian instructions
 
 ```bash
-runa-generate \
-  --model-dir models/Runa-116M \
-  --prompt "The scientist discovered that" \
-  --max-new-tokens 80 \
-  --temperature 0.8 \
-  --top-k 40
+python -m pip install -r requirements.txt
+python models/Runa-201M-v2/generate.py --download --max-new-tokens 32 "Поясни, чому взимку дні коротші."
 ```
 
-Windows PowerShell example:
+The first run downloads about 403 MB and verifies SHA-256. Omit `--download` for offline use. The default device is CPU. Add `--device cuda` with a CUDA-enabled PyTorch build. The 2,048-token limit includes the prompt, role markers and answer.
 
-```powershell
-runa-generate `
-  --model-dir .\models\Runa-116M `
-  --prompt "The scientist discovered that" `
-  --max-new-tokens 80 `
-  --temperature 0.8 `
-  --top-k 40
+[Python examples and evaluation details](models/Runa-201M-v2/README.md) · [SHA-256](models/Runa-201M-v2/SHA256SUMS.txt)
+
+### Runa-46M · Runa-116M
+
+Download one FP32 file from the table and save it under its original name in the matching folder. For example, use `models/Runa-116M/runa-116m-f32.safetensors`.
+
+```bash
+python -m pip install .
+runa-generate --model-dir models/Runa-116M --prompt "The scientist discovered that" --max-new-tokens 80 --temperature 0.8 --top-k 40
 ```
 
-For deterministic greedy decoding, set `--temperature 0`.
+For the smaller model, change the directory to `models/Runa-46M`. Both models continue a text prefix without chat roles. Use `--temperature 0` for greedy decoding.
 
-### Python API
-
-```python
-from runa import generate_text, load_bundle
-
-bundle = load_bundle("models/Runa-116M")
-text = generate_text(
-    bundle,
-    prompt="The scientist discovered that",
-    max_new_tokens=80,
-    temperature=0.8,
-    top_k=40,
-    seed=42,
-)
-print(text)
-```
-
-The loader selects CUDA when available and otherwise uses the CPU. Pass `device="cpu"`, `device="cuda"`, or `device="mps"` to override automatic selection.
-
-## Model architecture
-
-Both variants are decoder-only Transformers with:
-
-- causal self-attention;
-- rotary position embeddings (RoPE);
-- RMSNorm;
-- SwiGLU feed-forward layers;
-- pre-normalized residual blocks;
-- tied input and output embeddings;
-- no attention or MLP biases;
-- a maximum context length of 512 tokens.
-
-| Configuration | Runa-46M | Runa-116M |
-| --- | ---: | ---: |
-| Layers | 8 | 12 |
-| Hidden size | 512 | 768 |
-| Attention heads | 8 | 12 |
-| Head dimension | 64 | 64 |
-| Feed-forward size | 1,408 | 2,048 |
-| Vocabulary size | 40,478 | 40,478 |
-| RoPE base | 10,000 | 10,000 |
-| RMSNorm epsilon | 1e-6 | 1e-6 |
-
-The implementation is custom and is not currently a native Hugging Face Transformers, GGUF, llama.cpp, or LM Studio architecture. Use the included PyTorch loader for faithful inference.
-
-## Tokenizer
-
-Both models use the same lowercasing, 40,478-token BPE tokenizer based on the OpenAI GPT tokenizer. The tokenizer applies BERT-style normalization and pre-tokenization followed by BPE with an `</w>` end-of-word suffix.
-
-The tokenizer has an unknown token (`<unk>`) but no BOS, EOS, padding, or chat-control tokens. Generation therefore stops after `max_new_tokens`; it does not stop on an EOS token.
-
-The tokenizer configuration is included separately in each model directory so that every model artifact is self-describing.
-
-## Training data
-
-Runa was trained on the `sample-10BT` configuration of [HuggingFaceFW/fineweb-edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu), revision:
-
-```text
-87f09149ef4734204d70ed1d046ddc9ca3f2b8f9
-```
-
-FineWeb-Edu is an English web dataset released under the ODC-By 1.0 license and is also subject to the Common Crawl Terms of Use. No training text is redistributed in this repository.
-
-Runa-46M was trained for 400,015,360 tokens. The released Runa-116M checkpoint was trained for 1,998,848,000 tokens (approximately 2 billion).
+[Python API, training data and architecture](BASE_MODELS.md) · [SHA-256](release-assets/SHA256SUMS.txt) · [Checkpoint metadata](release-assets/manifest.json)
 
 ## Evaluation
 
-The reported values were measured on `Salesforce/wikitext`, configuration `wikitext-2-raw-v1`, test split, revision:
+### Runa-201M v2 · Eight Ukrainian tasks
 
-```text
-b08601e04326c79dfdd32d625aee71d232d685c3
-```
+We evaluated six models on the same Ukrainian prompts without worked examples. Runa v2 selected the correct headline in **126 of 240** UP-Titles examples and answered **261 of 900** Belebele questions correctly. The matrix shows accuracy in percent. Dark cells mark the highest score in each row.
 
-Evaluation settings:
+![Accuracy across six models and eight Ukrainian tasks](models/Runa-201M-v2/benchmarks.png)
 
-- FP32 inference;
-- context length 512;
-- stride 256;
-- documents joined with two newline characters;
-- no special tokens added;
-- every target counted once, excluding the first token in the stream;
-- positions restarted for each evaluation window;
-- 279,022 evaluated tokens.
+On UA-SQuAD, **103 of 105** correct decisions were appropriate abstentions. Only two answers matched a fact in the passage. The NMT row reports a percentage of 33 possible points on a text-only subset. Runa v1 in the matrix is an earlier Ukrainian 201M checkpoint, separate from the English models released under v1.0.0.
 
-The tokenizer and evaluation protocol differ from many modern language-model benchmarks. These values should only be compared with results obtained under the same protocol. Training/test overlap beyond exact validation-document exclusion was not audited.
+[All 48 results with confidence intervals (CSV)](models/Runa-201M-v2/scores.csv)
 
-## Intended use
+### Runa-46M · Runa-116M · WikiText-2
 
-Runa is intended for:
+| Model | Training tokens | Loss ↓ | Perplexity ↓ |
+|---|---:|---:|---:|
+| Runa-46M | 400 015 360 | 4.2849 | 72.5949 |
+| Runa-116M | 1 998 848 000 | 3.4474 | 31.4190 |
 
-- educational study of small language models;
-- local next-token prediction and text-completion experiments;
-- inference and benchmarking research;
-- analysis of scaling behavior between small model sizes.
+Both checkpoints were evaluated on 279,022 English test tokens with a 512-token window and stride 256. Lower values indicate better next-token prediction. These metrics and Ukrainian task accuracy measure different abilities.
 
-Runa is not intended to be treated as a factual authority, safety classifier, autonomous agent, or production chat assistant.
+## Limitations and license
 
-## Limitations and risks
+The models may repeat text, invent facts or produce biased answers. Check outputs against reliable sources. The releases include inference weights and code. Training corpora and optimizer states are excluded.
 
-- The models are small and may produce incoherent, repetitive, or contradictory text.
-- They are base completion models and have not been instruction tuned or preference aligned.
-- They have not received dedicated safety training.
-- Their web-derived training data may contain bias, stereotypes, offensive material, personal information, or copyrighted text.
-- Outputs may be factually incorrect or fabricated.
-- The 512-token context window is short by current standards.
-- The tokenizer lowercases input, so original capitalization is not preserved during encoding.
-- The models are primarily English-language models. Other languages are not supported or evaluated.
-- Memorization and benchmark contamination have not been comprehensively audited.
-
-Users are responsible for evaluating the models for their own application and for adding appropriate safeguards.
-
-## Reproducibility and integrity
-
-SHA-256 checksums for both weight files are provided in `release-assets/SHA256SUMS.txt`. Verify a downloaded file before use.
-
-Linux:
-
-```bash
-sha256sum -c SHA256SUMS.txt
-```
-
-PowerShell:
-
-```powershell
-Get-FileHash .\runa-116m-f32.safetensors -Algorithm SHA256
-```
-
-Additional provenance, including source-checkpoint hashes, checkpoint steps, validation loss, tensor counts, and release-file hashes, is recorded in `release-assets/manifest.json`.
-
-## Training resumption
-
-This release contains model parameters only. It does not contain the state required to exactly resume the original training runs.
-
-Because the parameters and architecture are openly available, third parties can technically fine-tune the models or start a new training process. An open-weights release cannot technically prevent that; it can only omit the original optimizer and training state.
-
-## License
-
-The Runa inference code and Runa model weights are released under the [Apache License 2.0](LICENSE). The v1 tokenizer is based on the MIT-licensed OpenAI GPT tokenizer. Dataset and third-party attributions are listed in [NOTICE](NOTICE).
+Runa code and weights are released under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for third-party credits.\n
