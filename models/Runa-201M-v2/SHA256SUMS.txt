@@ -1,0 +1,1 @@
+13cb965dce9b4e3c913a5ec3baa9860cc4e54e7bfb86d4b1fcab7f466e6c9fd4  runa-201m-v2-fp16.safetensors

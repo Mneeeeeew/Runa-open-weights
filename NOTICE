@@ -1,14 +1,14 @@
 Runa Open Weights
 Copyright 2026 the Runa contributors
 
-The tokenizer files distributed with this project are based on the OpenAI GPT
+The v1 tokenizer files distributed with this project are based on the OpenAI GPT
 tokenizer made available through openai-community/openai-gpt. That tokenizer is
 distributed under the MIT License:
 
 https://huggingface.co/openai-community/openai-gpt
 https://github.com/openai/finetune-transformer-lm/blob/master/LICENSE
 
-The Runa models were trained on the sample-10BT configuration of FineWeb-Edu.
+The Runa v1 models were trained on the sample-10BT configuration of FineWeb-Edu.
 FineWeb-Edu is made available under the Open Data Commons Attribution License
 (ODC-By) v1.0 and is also subject to the Common Crawl Terms of Use:
 

@@ -1,13 +1,21 @@
 # Runa Open Weights
 
-Runa is a small family of English causal language models released for research, education, and local experimentation. This repository contains inference code, model configuration, tokenizer files, and links to the published SafeTensors weights for two model sizes:
+## Runa-201M v2 · Ukrainian Instruct
+
+[English guide and benchmarks](models/Runa-201M-v2/README.md) · [Український посібник і результати тестів](models/Runa-201M-v2/README.uk.md) · [FP16 SafeTensors](https://github.com/Mneeeeeew/Runa-open-weights/releases/download/v2.0.0/runa-201m-v2-fp16.safetensors)
+
+201,360,384 parameters · 2,048 tokens · Ukrainian instruction tuning. Use the dedicated v2 script and tokenizer linked above. The remaining instructions cover the original English base models.
+
+## English base models · v1.0.0
+
+Runa v1 is a small family of English causal language models released for research, education, and local experimentation. This repository contains inference code, model configuration, tokenizer files, and links to the published SafeTensors weights for two model sizes:
 
 | Model | Parameters | Training tokens | Context | WikiText-2 loss | WikiText-2 perplexity |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Runa-46M | 46,423,552 | 400,015,360 | 512 | 4.2849 | 72.5949 |
 | Runa-116M | 116,040,960 | 1,998,848,000 | 512 | 3.4474 | 31.4190 |
 
-Runa models are **base language models**, not instruction-tuned assistants. They predict continuations of text and do not use chat roles, system prompts, or a chat template.
+Runa v1 models are **base language models**, not instruction-tuned assistants. They predict continuations of text and do not use chat roles, system prompts, or a chat template.
 
 ## Release contents
 
@@ -212,4 +220,4 @@ Because the parameters and architecture are openly available, third parties can 
 
 ## License
 
-The Runa inference code and Runa model weights are released under the [Apache License 2.0](LICENSE). The tokenizer is based on the MIT-licensed OpenAI GPT tokenizer. Dataset and third-party attributions are listed in [NOTICE](NOTICE).
+The Runa inference code and Runa model weights are released under the [Apache License 2.0](LICENSE). The v1 tokenizer is based on the MIT-licensed OpenAI GPT tokenizer. Dataset and third-party attributions are listed in [NOTICE](NOTICE).
